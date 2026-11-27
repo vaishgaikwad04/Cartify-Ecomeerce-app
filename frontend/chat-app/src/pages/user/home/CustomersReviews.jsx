@@ -27,7 +27,7 @@ const HomeReviews = () => {
   // THEME
 
   const sectionBg = isDark
-    ? "bg-[#171715]"
+    ? "bg-[#24231F]"
     : "bg-[#F7F5F0]";
 
   const primaryText = isDark
@@ -43,7 +43,7 @@ const HomeReviews = () => {
     : "text-[#57534C] hover:text-black hover:bg-black/[0.04]";
 
   const slideBg = isDark
-    ? "bg-[#171715]"
+    ? "bg-[#24231F]"
     : "bg-[#F7F5F0]";
 
   // FETCH REVIEWS
@@ -209,7 +209,7 @@ const HomeReviews = () => {
         className="
           mx-auto
           w-full
-          max-w-[1600px]
+          max-w-[1800px]
           px-4
           sm:px-8
           lg:px-10

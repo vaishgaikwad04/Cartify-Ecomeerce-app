@@ -50,11 +50,11 @@ const Notifications = () => {
         sm:px-4
         sm:py-5
         lg:px-5
-        ${isDark ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"}
+        ${isDark ? "bg-black text-white" : "bg-gray-50 text-gray-900"}
       `}
     >
       {/* Main page container */}
-      <div className="mx-auto w-full max-w-[1700px] px-6">
+      <div className="mx-auto w-full max-w-[1700px]">
 
         {/* PAGE HEADER */}
         <div
@@ -156,7 +156,7 @@ const Notifications = () => {
               sm:py-12
               ${
                 isDark
-                  ? "border-gray-800 bg-gray-900"
+                  ? "border-gray-800  bg-[#24231F]"
                   : "border-gray-200 bg-white"
               }
             `}
@@ -172,7 +172,7 @@ const Notifications = () => {
                 rounded-full
                 sm:h-12
                 sm:w-12
-                ${isDark ? "bg-gray-800" : "bg-gray-100"}
+                ${isDark ? " bg-[#24231F]" : "bg-gray-100"}
               `}
             >
               <FiBell
@@ -204,48 +204,66 @@ const Notifications = () => {
                     handleMarkAsRead(notification._id);
                   }
                 }}
-                className={`
-                  grid
-                  w-full
-                  grid-cols-[auto_1fr]
-                  gap-2.5
-                  rounded-xl
-                  border
-                  p-3
-                  text-left
-                  transition
-                  sm:gap-3
-                  sm:p-4
+               className={`
+  grid
+  w-full
+  grid-cols-[auto_1fr]
+  gap-2.5
+  rounded-xl
+  border
+  p-3
+  text-left
+  transition-all
+  duration-300
+  sm:gap-3
+  sm:p-4
 
-                  ${
-                    notification.isRead
-                      ? isDark
-                        ? "bg-gray-900 border-gray-800"
-                        : "bg-white border-gray-200"
-                      : isDark
-                        ? "bg-gray-800 border-gray-700"
-                        : "bg-white border-gray-300"
-                  }
-                `}
+  ${
+    notification.isRead
+      ? isDark
+        ? "bg-[#24231F] border-[#393832]"
+        : "bg-white border-gray-200"
+      : isDark
+        ? "bg-[#24231F] border-[#66563B]"
+        : "bg-white border-amber-300"
+  }
+
+  ${
+    !notification.isRead
+      ? isDark
+        ? "hover:border-[#8A754F]"
+        : "hover:border-amber-400"
+      : isDark
+        ? "hover:border-[#4B4940]"
+        : "hover:border-gray-300"
+  }
+`}
               >
                 {/* NOTIFICATION ICON */}
                 <div
-                  className={`
-                    flex
-                    h-8
-                    w-8
-                    shrink-0
-                    items-center
-                    justify-center
-                    rounded-full
-                    sm:h-9
-                    sm:w-9
-                    ${
-                      isDark
-                        ? "bg-gray-700 text-white"
-                        : "bg-gray-100 text-gray-700"
-                    }
-                  `}
+                 className={`
+  flex
+  h-8
+  w-8
+  shrink-0
+  items-center
+  justify-center
+  rounded-full
+  transition-colors
+  duration-300
+  sm:h-9
+  sm:w-9
+
+  ${
+    notification.isRead
+      ? isDark
+        ? "bg-[#35342F] text-gray-300"
+        : "bg-gray-100 text-gray-500"
+      : isDark
+        ? "bg-[#3D3527] text-amber-300"
+        : "bg-amber-100 text-amber-700"
+  }
+`}
                 >
                   <span className="text-sm sm:text-base">
                     {getNotificationIcon(notification)}

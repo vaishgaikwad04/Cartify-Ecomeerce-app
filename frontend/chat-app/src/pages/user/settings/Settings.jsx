@@ -1,6 +1,3 @@
-
-import React from "react";
-
 import {
   FiUser,
   FiLock,
@@ -27,34 +24,25 @@ const Settings = () => {
     setAllowNotification,
   } = useSettings();
 
-  // THEME CLASSES
-  const pageBg = isDark ? "bg-gray-950" : "bg-gray-50";
-
-  const cardClass = isDark
-    ? "bg-gray-800 border-gray-700/70"
+  const pageBg = isDark ? "bg-[#171715]" : "bg-gray-50";
+  const cardBg = isDark
+    ? "bg-[#22221F] border-white/10"
     : "bg-white border-gray-200";
 
-  const textClass = isDark ? "text-white" : "text-gray-900";
-  const mutedTextClass = isDark ? "text-gray-400" : "text-gray-500";
+  const textClass = isDark ? "text-gray-100" : "text-gray-900";
+  const mutedText = isDark ? "text-gray-400" : "text-gray-500";
 
-  // INPUT STYLING
   const inputClass = `
-    w-full min-w-0
-    rounded-lg border
-    px-3 py-2.5
-    text-xs sm:text-sm
-    outline-none
-    transition-colors duration-200
-    focus:border-blue-500
-    focus:ring-2 focus:ring-blue-500/10
+    w-full rounded-lg border px-3 py-2.5
+    text-sm outline-none transition
+    focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10
     ${
       isDark
-        ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400"
+        ? "bg-[#171715] border-gray-700 text-white placeholder-gray-500"
         : "bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400"
     }
   `;
 
-  // NOTIFICATION CHANGE
   const handleNotificationChange = () => {
     const value = !settings.notification;
 
@@ -66,7 +54,6 @@ const Settings = () => {
     setAllowNotification(value);
   };
 
-  // THEME CHANGE
   const handleThemeChange = (item) => {
     setTheme(item);
 
@@ -77,48 +64,22 @@ const Settings = () => {
   };
 
   return (
-    <main
-      className={`
-        min-h-screen w-full
-        px-3 py-6
-        sm:px-5 sm:py-7
-        lg:px-8 lg:py-8
-        transition-colors duration-300
-        ${pageBg}
-      `}
-    >
-      <div className="mx-auto w-full max-w-[1800px] space-y-4 sm:space-y-5">
-
-        {/* PAGE HEADER */}
-        <header
-          className={`
-            rounded-xl border
-            p-4 sm:p-5
-            shadow-sm
-            ${cardClass}
-          `}
-        >
-          <h1 className={`text-xl sm:text-2xl font-semibold tracking-tight ${textClass}`}>
+    <main className={`min-h-screen w-full px-4 py-6 sm:px-6 lg:px-8 ${pageBg}`}>
+      <div className="mx-auto w-full max-w-[1700px] space-y-5">
+        {/* Header */}
+        <header className={`rounded-xl border p-5 sm:p-6 ${cardBg}`}>
+          <h1 className={`text-xl font-semibold sm:text-2xl ${textClass}`}>
             Settings
           </h1>
-
-          <p className={`mt-1 text-xs sm:text-sm ${mutedTextClass}`}>
+          <p className={`mt-1 text-sm ${mutedText}`}>
             Manage your account preferences and application settings.
           </p>
         </header>
 
-        {/* SETTINGS SECTIONS */}
-        <section
-          className={`
-            rounded-xl border
-            p-2.5 sm:p-3 md:p-4
-            shadow-sm
-            ${cardClass}
-          `}
-        >
-          <div className="space-y-1.5 sm:space-y-2">
-
-            {/* PROFILE */}
+        {/* Settings */}
+        <section className={`rounded-xl border p-3 sm:p-5 ${cardBg}`}>
+          <div className="space-y-2">
+            {/* Profile */}
             <SettingsItem
               icon={<FiUser />}
               title="Profile"
@@ -127,16 +88,14 @@ const Settings = () => {
               setActiveTab={setActiveTab}
               isDark={isDark}
             >
-              <div className="grid grid-cols-1 gap-4 pt-3 sm:grid-cols-2">
-
+              <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="settings-name"
-                    className={`mb-1.5 block text-xs font-medium ${mutedTextClass}`}
+                    className={`mb-1.5 block text-sm font-medium ${mutedText}`}
                   >
                     Full Name
                   </label>
-
                   <input
                     id="settings-name"
                     name="name"
@@ -152,11 +111,10 @@ const Settings = () => {
                 <div>
                   <label
                     htmlFor="settings-email"
-                    className={`mb-1.5 block text-xs font-medium ${mutedTextClass}`}
+                    className={`mb-1.5 block text-sm font-medium ${mutedText}`}
                   >
                     Email Address
                   </label>
-
                   <input
                     id="settings-email"
                     name="email"
@@ -179,7 +137,7 @@ const Settings = () => {
               </div>
             </SettingsItem>
 
-            {/* PASSWORD */}
+            {/* Password */}
             <SettingsItem
               icon={<FiLock />}
               title="Password"
@@ -188,16 +146,14 @@ const Settings = () => {
               setActiveTab={setActiveTab}
               isDark={isDark}
             >
-              <div className="space-y-3 pt-3">
-
+              <div className="space-y-4 pt-4">
                 <div>
                   <label
                     htmlFor="current-password"
-                    className={`mb-1.5 block text-xs font-medium ${mutedTextClass}`}
+                    className={`mb-1.5 block text-sm font-medium ${mutedText}`}
                   >
                     Current Password
                   </label>
-
                   <input
                     id="current-password"
                     name="currentPassword"
@@ -211,11 +167,10 @@ const Settings = () => {
                 <div>
                   <label
                     htmlFor="new-password"
-                    className={`mb-1.5 block text-xs font-medium ${mutedTextClass}`}
+                    className={`mb-1.5 block text-sm font-medium ${mutedText}`}
                   >
                     New Password
                   </label>
-
                   <input
                     id="new-password"
                     name="newPassword"
@@ -229,11 +184,10 @@ const Settings = () => {
                 <div>
                   <label
                     htmlFor="confirm-password"
-                    className={`mb-1.5 block text-xs font-medium ${mutedTextClass}`}
+                    className={`mb-1.5 block text-sm font-medium ${mutedText}`}
                   >
                     Confirm Password
                   </label>
-
                   <input
                     id="confirm-password"
                     name="confirmPassword"
@@ -246,50 +200,38 @@ const Settings = () => {
               </div>
 
               <div className="mt-4 flex justify-end">
-                <Button
-                  label="Update Password"
-                  variant="secondary"
-                />
+                <Button label="Update Password" variant="secondary" />
               </div>
             </SettingsItem>
 
-            {/* NOTIFICATIONS */}
+            {/* Notifications */}
             <SettingsItem
               icon={<FiBell />}
-              title="Notification"
+              title="Notifications"
               tabName="notification"
               activeTab={activeTab}
               setActiveTab={setActiveTab}
               isDark={isDark}
             >
-              <div className="pt-3">
+              <div className="pt-4">
                 <div
-                  className={`
-                    flex items-center justify-between gap-4
-                    rounded-lg p-3 sm:p-4
-                    ${
-                      isDark
-                        ? "bg-gray-700"
-                        : "bg-gray-50"
-                    }
-                  `}
+                  className={`flex items-center justify-between gap-4 rounded-lg p-4 ${
+                    isDark ? "bg-white/5" : "bg-gray-50"
+                  }`}
                 >
-                  <div className="min-w-0">
-                    <h3 className={`text-xs sm:text-sm font-medium ${textClass}`}>
+                  <div>
+                    <h3 className={`text-sm font-medium ${textClass}`}>
                       Allow Notifications
                     </h3>
-
-                    <p className={`mt-1 text-[11px] sm:text-xs leading-relaxed ${mutedTextClass}`}>
-                      Receive notifications about your account, orders and updates.
+                    <p className={`mt-1 text-xs leading-relaxed ${mutedText}`}>
+                      Receive updates about your account and orders.
                     </p>
                   </div>
 
-                  <div className="shrink-0">
-                    <ToggleSwitch
-                      checked={Boolean(settings.notification)}
-                      onChange={handleNotificationChange}
-                    />
-                  </div>
+                  <ToggleSwitch
+                    checked={Boolean(settings.notification)}
+                    onChange={handleNotificationChange}
+                  />
                 </div>
               </div>
 
@@ -302,7 +244,7 @@ const Settings = () => {
               </div>
             </SettingsItem>
 
-            {/* APPEARANCE */}
+            {/* Appearance */}
             <SettingsItem
               icon={<FiMoon />}
               title="Appearance"
@@ -311,31 +253,22 @@ const Settings = () => {
               setActiveTab={setActiveTab}
               isDark={isDark}
             >
-              <div className="pt-3">
-                <h3 className={`mb-3 text-xs sm:text-sm font-semibold ${textClass}`}>
+              <div className="pt-4">
+                <h3 className={`mb-3 text-sm font-semibold ${textClass}`}>
                   Choose Theme
                 </h3>
 
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  {[
-                    "Light Mode",
-                    "Dark Mode",
-                    "System Default",
-                  ].map((item) => (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {["Light Mode", "Dark Mode", "System Default"].map((item) => (
                     <label
                       key={item}
-                      className={`
-                        flex items-center gap-3
-                        rounded-lg border
-                        px-3 py-3
-                        cursor-pointer
-                        transition-colors duration-200
-                        ${
-                          isDark
-                            ? "bg-gray-700 border-gray-600 hover:border-gray-400"
-                            : "bg-gray-50 border-gray-200 hover:border-gray-400"
-                        }
-                      `}
+                      className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition ${
+                        theme === item
+                          ? "border-blue-500 ring-2 ring-blue-500/10"
+                          : isDark
+                            ? "border-white/10 hover:border-gray-500"
+                            : "border-gray-200 hover:border-gray-400"
+                      }`}
                     >
                       <input
                         type="radio"
@@ -343,12 +276,9 @@ const Settings = () => {
                         value={item}
                         checked={theme === item}
                         onChange={() => handleThemeChange(item)}
-                        className="h-3.5 w-3.5 shrink-0 accent-blue-600"
+                        className="h-4 w-4 accent-blue-600"
                       />
-
-                      <span className={`text-xs sm:text-sm font-medium ${textClass}`}>
-                        {item}
-                      </span>
+                      <span className={`text-sm ${textClass}`}>{item}</span>
                     </label>
                   ))}
                 </div>
@@ -362,7 +292,6 @@ const Settings = () => {
                 </div>
               </div>
             </SettingsItem>
-
           </div>
         </section>
       </div>

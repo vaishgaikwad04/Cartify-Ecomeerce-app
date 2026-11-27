@@ -41,7 +41,7 @@ const Modal = ({
 
           ${
             isDark
-              ? "bg-gray-900 text-white"
+              ? "bg-black text-white"
               : "bg-white text-gray-900"
           }
 

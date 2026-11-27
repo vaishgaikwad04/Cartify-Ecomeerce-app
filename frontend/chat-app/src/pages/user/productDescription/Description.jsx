@@ -61,7 +61,7 @@ const DescriptionPage = () => {
     : "border-[#EAE6DF]";
 
   const surface = isDark
-    ? "bg-[#171717]"
+    ? "bg-[#111111]"
     : "bg-[#FAF9F6]";
 
   // ============================================================
@@ -110,7 +110,7 @@ const DescriptionPage = () => {
           sm:px-5
           lg:px-8
           transition-colors duration-300
-          ${isDark ? "bg-gray-950 text-white" : "bg-white text-gray-900"}
+          ${isDark ? "bg-[#111111] text-white" : "bg-white text-gray-900"}
         `}
       >
 
@@ -629,7 +629,7 @@ const DescriptionPage = () => {
 
           {/* REVIEW LIST */}
 
-          <div className="space-y-3 sm:space-y-4">
+          <div className="space-y-3 sm:space-y-4 bg-[#24231F]">
 
             {reviews.length === 0 ? (
               <div

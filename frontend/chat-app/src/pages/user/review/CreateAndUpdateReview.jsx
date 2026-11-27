@@ -166,7 +166,7 @@ const CreateAndUpdateReview = ({
         transition-colors
         duration-300
 
-        ${isDark ? "bg-gray-900 text-white" : "bg-white text-gray-900"}
+        ${isDark ? "bg-black text-white" : "bg-white text-gray-900"}
       `}
     >
       {/* HEADER */}
@@ -209,6 +209,23 @@ const CreateAndUpdateReview = ({
           value={formData.rating}
           handleChange={handleChange}
           placeholder="Enter rating (1-5)"
+          className={`   ${
+                isDark
+                  ? `
+                   bg-[#24231F]
+                    text-white
+                    border-gray-700
+                    placeholder:text-gray-400
+                    focus:ring-gray-500
+                  `
+                  : `
+                    bg-white
+                    text-black
+                    border-gray-300
+                    placeholder:text-gray-400
+                    focus:ring-gray-400
+                  `
+              }`}
         />
 
         {/* COMMENT */}
@@ -244,7 +261,7 @@ const CreateAndUpdateReview = ({
               ${
                 isDark
                   ? `
-                    bg-gray-800
+                   bg-[#24231F]
                     text-white
                     border-gray-700
                     placeholder:text-gray-400

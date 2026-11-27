@@ -14,7 +14,7 @@ const Layout = ({ isOpen, setIsOpen, isLogin, setIsLogin }) => {
     <div
       className={`
         min-h-screen transition-colors duration-300
-        ${isDark ? "bg-gray-950 text-white" : "bg-white text-gray-900"}
+        ${isDark ? "bg-[#111111] text-white" : "bg-white text-gray-900"}
       `}
     >
       {/*header*/}

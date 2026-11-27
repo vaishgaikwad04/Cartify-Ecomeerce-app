@@ -499,7 +499,7 @@ lg:right-6
                 <Button
                   onClick={handleShopNow}
                   label="Shop Now"
-                  variant="primary"
+                  variant={isDark?  "secondary" : "primary" }
                   className={`
                     !ml-0
                     !mt-2

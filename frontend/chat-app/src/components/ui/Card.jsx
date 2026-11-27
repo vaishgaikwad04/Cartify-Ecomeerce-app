@@ -29,7 +29,7 @@ const Card = ({
         ${
           isDark
             ? `
-              bg-gray-900
+              bg-[#24231F]
               border-gray-800
               hover:border-gray-700
               hover:shadow-md

@@ -18,18 +18,17 @@ const NewArrivals = () => {
       className={`
         max-w-[1800px]
         mx-auto
-        px-3 sm:px-5 lg:px-8 xl:px-10
         py-8 sm:py-10 lg:py-14
         transition-colors duration-300
         ${
           isDark
-            ? "bg-gray-950"
+            ? "bg-[#111111]"
             : "bg-[#FAF9F7]"
         }
       `}
     >
       {/* SECTION HEADER */}
-      <div className="relative text-left mb-7 sm:mb-9 lg:mb-11 p-8">
+      <div className="relative text-left mb-2 sm:mb-2 lg:mb-3 p-8 mt-2 mx-2">
 
         {/* EDITORIAL LABEL */}
         <p

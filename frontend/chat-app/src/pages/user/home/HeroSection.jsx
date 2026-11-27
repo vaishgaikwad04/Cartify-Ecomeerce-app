@@ -142,7 +142,7 @@ const HeroSection = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="w-full max-w-[1700px] mx-auto px-3 sm:px-4 lg:px-5 mt-2">
+    <section className="w-full max-w-[1700px] mx-auto  mt-2">
       <div className="grid grid-cols-2">
         {banners.map((banner, index) => (
           <ImageCard

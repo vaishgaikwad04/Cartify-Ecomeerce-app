@@ -62,7 +62,7 @@ const Footer = () => {
         transition-colors duration-300
         ${
           isDark
-            ? "bg-gray-950 text-white"
+            ? "bg-[#111111] text-white"
             : "bg-white text-gray-900"
         }
       `}
@@ -78,7 +78,7 @@ const Footer = () => {
 
             ${
               isDark
-                ? "bg-gray-900"
+                ? "bg-[#111111]"
                 : "bg-[#f7f5f4]"
             }
 
@@ -298,7 +298,7 @@ const Footer = () => {
                           ${
                             isDark
                               ? "bg-white"
-                              : "bg-black"
+                              : "bg-[#111111]"
                           }
                         `}
                       />

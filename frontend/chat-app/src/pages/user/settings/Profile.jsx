@@ -1,4 +1,3 @@
-
 import {
   FiPackage,
   FiHeart,
@@ -8,15 +7,14 @@ import {
   FiChevronRight,
   FiMail,
   FiPhone,
+  FiEdit2,
 } from "react-icons/fi";
-
 import { CircleHelp } from "lucide-react";
 import { useProfile } from "../../../hooks/user/useProfile";
 
 const Profile = () => {
   const { profileData, loading, handleLogout, isDark, navigate } = useProfile();
 
-  // ACCOUNT MENU
   const accountItems = [
     {
       title: "My Orders",
@@ -39,7 +37,7 @@ const Profile = () => {
     {
       title: "Help & Support",
       description: "Get help with your orders and account",
-      icon: <CircleHelp size={17} />,
+      icon: <CircleHelp size={18} />,
       path: "/help",
     },
     {
@@ -50,214 +48,158 @@ const Profile = () => {
     },
   ];
 
-  // THEME CLASSES
   const pageBg = isDark
-    ? "bg-gray-950 text-white"
+    ? "bg-[#171715] text-white"
     : "bg-gray-50 text-gray-900";
 
   const cardBg = isDark
-    ? "bg-gray-800 border-gray-700/70"
+    ? "bg-[#22221F] border-white/10"
     : "bg-white border-gray-200";
 
-  const secondaryText = isDark ? "text-gray-400" : "text-gray-500";
+  const mutedText = isDark ? "text-gray-400" : "text-gray-500";
 
-  // LOADING
+  const border = isDark
+    ? "border-white/10"
+    : "border-gray-100";
+
+  const iconBg = isDark
+    ? "bg-white/[0.05] text-gray-300"
+    : "bg-gray-100 text-gray-700";
+
   if (loading) {
     return (
-      <div
-        className={`
-          min-h-screen flex items-center justify-center
-          px-4 ${pageBg}
-        `}
-      >
-        <p className="text-xs opacity-60">Loading profile...</p>
+      <div className={`flex min-h-screen items-center justify-center ${pageBg}`}>
+        <div className="text-center">
+          <div
+            className={`mx-auto h-8 w-8 animate-spin rounded-full border-2 ${
+              isDark
+                ? "border-white/10 border-t-gray-300"
+                : "border-gray-200 border-t-gray-700"
+            }`}
+          />
+          <p className={`mt-3 text-sm ${mutedText}`}>
+            Loading profile...
+          </p>
+        </div>
       </div>
     );
   }
 
+  const userName = profileData?.name || "User";
+  const initials = userName.trim().charAt(0).toUpperCase() || "U";
+
   return (
-    <main
-      className={`
-        min-h-screen w-full
-        px-3 py-6
-        sm:px-5 sm:py-7
-        lg:px-8 lg:py-8
-        transition-colors duration-300
-        ${pageBg}
-      `}
-    >
-      <div className="mx-auto w-full max-w-[1800px]">
+    <main className={`min-h-screen w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8 ${pageBg}`}>
+      <div className="mx-auto w-full max-w-[1700px] space-y-6">
 
         {/* PAGE HEADER */}
-        <header className="mb-5 sm:mb-6">
-          <p
-            className={`
-              text-[9px] sm:text-[10px]
-              uppercase tracking-[2px] font-medium
-              ${isDark ? "text-gray-500" : "text-gray-400"}
-            `}
-          >
+        <header className="flex flex-col gap-2">
+          <p className={`text-xs font-medium uppercase tracking-[0.16em] ${mutedText}`}>
             Account
           </p>
 
-          <h1 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             My Profile
           </h1>
 
-          <p className={`mt-1 text-xs sm:text-sm ${secondaryText}`}>
-            Manage your account, orders and preferences.
+          <p className={`max-w-xl text-sm leading-6 ${mutedText}`}>
+            Manage your account, orders, and preferences.
           </p>
         </header>
 
         {/* PROFILE CARD */}
-        <section
-          className={`
-            mb-4 sm:mb-5
-            rounded-xl border
-            p-3 sm:p-4 md:p-5
-            shadow-sm
-            transition-colors duration-300
-            ${cardBg}
-          `}
-        >
-          <div className="flex items-center justify-between gap-3">
-
-            {/* AVATAR + USER DETAILS */}
-            <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-
-              {/* AVATAR */}
+        <section className={`overflow-hidden rounded-2xl border shadow-sm ${cardBg}`}>
+          <div className={`flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between`}>
+            <div className="flex min-w-0 items-center gap-4">
               <div
-                className={`
-                  flex h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14
-                  shrink-0 items-center justify-center
-                  rounded-full
-                  text-base sm:text-lg font-semibold text-white
-                  ${
-                    isDark
-                      ? "bg-gradient-to-br from-gray-600 to-black"
-                      : "bg-gray-900"
-                  }
-                `}
+                className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-semibold text-white shadow-sm sm:h-[72px] sm:w-[72px] ${
+                  isDark
+                    ? "bg-black"
+                    : "bg-gray-900"
+                }`}
               >
-                {profileData?.name?.charAt(0)?.toUpperCase() || "U"}
+                {initials}
               </div>
 
-              {/* USER INFORMATION */}
               <div className="min-w-0">
-                <h2 className="truncate text-sm sm:text-base font-semibold">
-                  {profileData?.name || "User"}
+                <h2 className="truncate text-lg font-semibold sm:text-xl">
+                  {userName}
                 </h2>
 
-                <div className={`mt-1.5 grid gap-1 text-[10px] sm:text-xs ${secondaryText}`}>
+                <p className={`mt-1 text-sm ${mutedText}`}>
+                  Your shopping account
+                </p>
 
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                   {profileData?.email && (
-                    <div className="flex min-w-0 items-center gap-1.5">
+                    <p className={`flex min-w-0 items-center gap-2 text-xs sm:text-sm ${mutedText}`}>
                       <FiMail className="shrink-0" />
                       <span className="break-all">{profileData.email}</span>
-                    </div>
+                    </p>
                   )}
 
                   {profileData?.phone && (
-                    <div className="flex items-center gap-1.5">
+                    <p className={`flex items-center gap-2 text-xs sm:text-sm ${mutedText}`}>
                       <FiPhone className="shrink-0" />
                       <span>{profileData.phone}</span>
-                    </div>
+                    </p>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* EDIT PROFILE */}
             <button
               type="button"
               onClick={() => navigate("/settings")}
-              className={`
-                shrink-0 rounded-lg border
-                px-2.5 py-2 sm:px-4
-                text-[10px] sm:text-xs font-medium
-                transition-colors duration-200
-                ${
-                  isDark
-                    ? "border-gray-700 text-gray-300 hover:bg-gray-700"
-                    : "border-gray-200 text-gray-700 hover:bg-gray-50"
-                }
-              `}
+              className={`inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors sm:w-auto ${
+                isDark
+                  ? "border-white/10 text-gray-200 hover:bg-white/[0.05]"
+                  : "border-gray-200 text-gray-700 hover:bg-gray-50"
+              }`}
             >
-              Edit Profile
+              <FiEdit2 size={14} />
+              Edit profile
             </button>
           </div>
         </section>
 
         {/* ACCOUNT MENU */}
-        <section
-          className={`
-            overflow-hidden rounded-xl border
-            shadow-sm
-            transition-colors duration-300
-            ${cardBg}
-          `}
-        >
-          {/* SECTION HEADER */}
-          <div className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
-            <h2 className="text-sm sm:text-base font-semibold">
-              Account
-            </h2>
-
-            <p className={`mt-1 text-[11px] sm:text-xs ${secondaryText}`}>
+        <section className={`overflow-hidden rounded-2xl border shadow-sm ${cardBg}`}>
+          <div className={`border-b px-5 py-4 sm:px-6 ${border}`}>
+            <h2 className="text-base font-semibold">Account</h2>
+            <p className={`mt-1 text-sm ${mutedText}`}>
               Manage your shopping account.
             </p>
           </div>
 
-          {/* MENU ITEMS */}
           <div className="p-2 sm:p-3">
-            {accountItems.map((item) => (
+            {accountItems.map((item, index) => (
               <button
                 key={item.title}
                 type="button"
                 onClick={() => navigate(item.path)}
-                className={`
-                  group flex w-full items-center gap-3
-                  rounded-lg p-2.5 sm:p-3
-                  text-left
-                  transition-colors duration-200
-                  ${isDark ? "hover:bg-gray-700" : "hover:bg-gray-50"}
-                `}
+                className={`group flex w-full items-center gap-3 rounded-xl p-3.5 text-left transition-colors sm:gap-4 sm:px-4 ${
+                  isDark ? "hover:bg-white/[0.04]" : "hover:bg-gray-50"
+                }`}
               >
-                {/* ICON */}
-                <div
-                  className={`
-                    flex h-9 w-9 sm:h-10 sm:w-10
-                    shrink-0 items-center justify-center
-                    rounded-lg text-base
-                    ${
-                      isDark
-                        ? "bg-gray-700 text-gray-300"
-                        : "bg-gray-100 text-gray-700"
-                    }
-                  `}
+                <span
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg ${iconBg}`}
                 >
                   {item.icon}
-                </div>
+                </span>
 
-                {/* CONTENT */}
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-xs sm:text-sm font-medium">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium">
                     {item.title}
-                  </h3>
+                  </span>
 
-                  <p className={`mt-0.5 truncate text-[10px] sm:text-xs ${secondaryText}`}>
+                  <span className={`mt-1 block text-xs leading-5 ${mutedText}`}>
                     {item.description}
-                  </p>
-                </div>
+                  </span>
+                </span>
 
-                {/* ARROW */}
                 <FiChevronRight
-                  className={`
-                    shrink-0 text-sm
-                    transition-transform duration-200
-                    group-hover:translate-x-1
-                    ${isDark ? "text-gray-500" : "text-gray-400"}
-                  `}
+                  className={`shrink-0 transition-transform group-hover:translate-x-1 ${mutedText}`}
                 />
               </button>
             ))}
@@ -265,55 +207,35 @@ const Profile = () => {
         </section>
 
         {/* LOGOUT */}
-        <section
-          className={`
-            mt-4 sm:mt-5
-            rounded-xl border
-            p-2 sm:p-3
-            shadow-sm
-            transition-colors duration-300
-            ${cardBg}
-          `}
-        >
+        <section className={`overflow-hidden rounded-2xl border p-2 shadow-sm ${cardBg}`}>
           <button
             type="button"
             onClick={handleLogout}
-            className={`
-              flex w-full items-center gap-3
-              rounded-lg p-2.5
-              text-left
-              transition-colors duration-200
-              ${
-                isDark
-                  ? "text-red-400 hover:bg-red-500/10"
-                  : "text-red-600 hover:bg-red-50"
-              }
-            `}
+            className={`flex w-full items-center gap-3 rounded-xl p-3.5 text-left transition-colors sm:px-4 ${
+              isDark
+                ? "text-red-400 hover:bg-red-500/10"
+                : "text-red-600 hover:bg-red-50"
+            }`}
           >
-            {/* ICON */}
-            <div
-              className={`
-                flex h-9 w-9 sm:h-10 sm:w-10
-                shrink-0 items-center justify-center
-                rounded-lg text-base
-                ${isDark ? "bg-red-500/10" : "bg-red-50"}
-              `}
+            <span
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+                isDark ? "bg-red-500/10" : "bg-red-50"
+              }`}
             >
-              <FiLogOut />
-            </div>
+              <FiLogOut size={18} />
+            </span>
 
-            {/* CONTENT */}
-            <div>
-              <h3 className="text-xs sm:text-sm font-medium">
-                Logout
-              </h3>
-
-              <p className={`mt-0.5 text-[10px] sm:text-xs ${secondaryText}`}>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-medium">Logout</span>
+              <span className={`mt-1 block text-xs ${mutedText}`}>
                 Sign out of your account
-              </p>
-            </div>
+              </span>
+            </span>
+
+            <FiChevronRight className="shrink-0 opacity-60" />
           </button>
         </section>
+
       </div>
     </main>
   );

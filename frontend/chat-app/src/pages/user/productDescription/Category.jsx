@@ -57,6 +57,7 @@ const Category = () => {
         py-5
         sm:py-7
         lg:py-9
+        
       `}
     >
       {/* =====================================================
@@ -119,7 +120,7 @@ const Category = () => {
           FILTER + PRODUCTS
       ===================================================== */}
 
-      <div className="flex items-start gap-2.5 sm:gap-5 lg:gap-7">
+      <div className="flex items-start gap-2.5 sm:gap-5 lg:gap-7 ">
 
         {/* =================================================
             FILTER SIDEBAR
@@ -127,6 +128,7 @@ const Category = () => {
 
         <aside
           className={`
+            
             shrink-0
             overflow-hidden
             transition-all
@@ -259,7 +261,7 @@ const Category = () => {
             PRODUCTS SECTION
         ================================================= */}
 
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 ">
 
           {/* LOADING */}
 
@@ -271,6 +273,7 @@ const Category = () => {
                 text-[11px]
                 uppercase
                 tracking-[2px]
+                
                 ${secondaryText}
               `}
             >
@@ -279,7 +282,6 @@ const Category = () => {
           ) : filteredData.length === 0 ? (
 
             /* EMPTY STATE */
-
             <div
               className={`
                 flex flex-col items-center justify-center
@@ -354,6 +356,7 @@ const Category = () => {
 
                   lg:grid-cols-3
                   xl:grid-cols-4
+                  
                 "
               >
                 {filteredData.map((product) => (

@@ -29,7 +29,7 @@ const Recommendation = ({ currentId, category }) => {
         lg:px-6
         transition-colors
         duration-300
-        ${isDark ? "bg-gray-950" : "bg-white"}
+        ${isDark ? "bg-[#111111]" : "bg-white"}
       `}
     >
       {/* ================= SECTION TITLE ================= */}

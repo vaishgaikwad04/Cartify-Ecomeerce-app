@@ -29,7 +29,7 @@ const FashionPromo = () => {
         px-4 sm:px-8 lg:px-12
         py-14 md:py-20
         transition-colors duration-300
-        ${isDark ? "bg-gray-950 text-white" : "bg-[#faf9f7] text-[#171717]"}
+        ${isDark ? "bg-[#111111] text-white" : "bg-[#faf9f7] text-[#171717]"}
       `}
     >
       {/* EDITORIAL HEADER */}
@@ -196,7 +196,7 @@ const FashionPromo = () => {
                       shadow-2xl
                       animate-in fade-in slide-in-from-bottom-2
                       duration-300
-                      ${isDark ? "bg-gray-900" : "bg-white"}
+                      ${isDark ? "bg-[#111111]" : "bg-white"}
                     `}
                   >
 

@@ -153,7 +153,7 @@ const Tabs = ({ tabs = [] }) => {
     <section
       className={`w-full min-w-0 overflow-hidden rounded-xl shadow-sm sm:rounded-2xl  transition-colors duration-300 ${
         isDark
-          ? "bg-gray-950"
+          ? "bg-[#111111]"
           : "bg-white"
       }`}
     >
