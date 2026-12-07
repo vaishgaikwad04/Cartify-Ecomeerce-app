@@ -33,7 +33,7 @@ const WishListedItem = () => {
       <div
         className="
           w-full
-          max-w-[1700px]
+          max-w-[1600px]
           mx-auto
           px-3
           py-7
