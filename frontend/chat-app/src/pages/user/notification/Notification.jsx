@@ -54,7 +54,7 @@ const Notifications = () => {
       `}
     >
       {/* Main page container */}
-      <div className="mx-auto w-full max-w-[1700px]">
+      <div className="mx-auto w-full max-w-[1600px]">
 
         {/* PAGE HEADER */}
         <div
