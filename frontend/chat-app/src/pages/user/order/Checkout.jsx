@@ -80,7 +80,7 @@ const Checkout = () => {
     <main
       className={`min-h-screen transition-colors duration-300 ${pageBg}`}
     >
-      <div className="mx-auto w-full max-w-[1700px]   py-6 sm:py-10  lg:py-12">
+      <div className="mx-auto w-full max-w-[1600px]   py-6 sm:py-10  lg:py-12">
 
         {/* HEADER */}
         <header className="mb-8 border-b pb-6 sm:mb-10 sm:pb-8 border-gray-200/70 dark:border-white/[0.08]">
