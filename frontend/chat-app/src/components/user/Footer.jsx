@@ -68,7 +68,7 @@ const Footer = () => {
       `}
     >
       {/* MAIN FOOTER */}
-      <section className="w-full px-3 sm:px-5 lg:px-8 py-8 md:py-12">
+      <section className="w-full  py-8 md:py-12">
 
         <div
           className={`
