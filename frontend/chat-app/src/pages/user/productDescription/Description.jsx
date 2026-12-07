@@ -499,304 +499,191 @@ const DescriptionPage = () => {
             CUSTOMER REVIEWS
         ===================================================== */}
 
-        <section
-          className="
-            w-full
-            py-8
-            sm:py-10
-            lg:py-14
-          "
-        >
+    
+<section className="w-full py-8 sm:py-10 lg:py-14">
 
-          {/* REVIEW HEADER */}
+  {/* REVIEW HEADER */}
+  <div className="flex items-center justify-between gap-2.5 mb-5 sm:mb-7">
+    <div className="min-w-0">
+      <h2 className={`text-base sm:text-lg md:text-xl font-medium tracking-[-0.3px] ${mainText}`}>
+        Customer Reviews
+      </h2>
 
-          <div
-            className="
-              flex items-center justify-between
-              gap-2.5
-              mb-5
-              sm:mb-7
-            "
-          >
-            <div className="min-w-0">
-              <h2
-                className={`
-                  text-base
-                  sm:text-lg
-                  md:text-xl
-                  font-medium
-                  tracking-[-0.3px]
-                  ${mainText}
-                `}
-              >
-                Customer Reviews
-              </h2>
+      <p className={`mt-1 text-[9px] sm:text-[10px] md:text-xs ${secondaryText}`}>
+        What customers say about this product
+      </p>
+    </div>
 
-              <p
-                className={`
-                  mt-1
-                  text-[9px]
-                  sm:text-[10px]
-                  md:text-xs
-                  ${secondaryText}
-                `}
-              >
-                What customers say about this product
-              </p>
-            </div>
+    <Button
+      label="Write a Review"
+      variant={isDark ? "secondary" : "primary"}
+      onClick={() => setIsReviewModalOpen(true)}
+      className="shrink-0 whitespace-nowrap text-[9px] sm:text-[10px] px-2.5 sm:px-4"
+    />
+  </div>
 
-            <Button
-              label="Write a Review"
-              variant={isDark ? "secondary" : "primary"}
-              onClick={() => setIsReviewModalOpen(true)}
-              className="
-                shrink-0
-                whitespace-nowrap
-                text-[9px]
-                sm:text-[10px]
-                px-2.5
-                sm:px-4
-              "
-            />
-          </div>
+  {/* RATING SUMMARY */}
+  <div
+    className={`
+      flex items-center justify-between gap-4
+      px-4 sm:px-5 py-3.5 sm:py-4 mb-5 sm:mb-6
+      border rounded-lg
+      ${isDark
+        ? "bg-[#24231F] border-[#3A3933]"
+        : "bg-white border-gray-200"
+      }
+    `}
+  >
+    <div>
+      <div className="flex items-baseline gap-1.5">
+        <h3 className={`text-2xl sm:text-3xl font-semibold ${mainText}`}>
+          {averageRating}
+        </h3>
+        <span className={`text-[9px] ${secondaryText}`}>/ 5</span>
+      </div>
 
-          {/* RATING SUMMARY */}
+      <p className="text-yellow-500 text-[11px] sm:text-xs mt-0.5">
+        ★★★★★
+      </p>
+    </div>
 
-          <div
+    <div className="text-right">
+      <p className={`text-base sm:text-lg font-semibold ${mainText}`}>
+        {reviews.length}
+      </p>
+      <p className={`text-[9px] sm:text-[10px] ${secondaryText}`}>
+        Total Reviews
+      </p>
+    </div>
+  </div>
+
+  {/* REVIEW LIST */}
+  <div
+    className={`
+      space-y-3 sm:space-y-4
+      rounded-lg
+      ${isDark ? "bg-[#24231F]" : "bg-gray-50"}
+    `}
+  >
+    {reviews.length === 0 ? (
+      <div
+        className={`
+          py-10 sm:py-14 px-4 text-center
+          border border-dashed rounded-lg
+          ${isDark
+            ? "border-[#45433C] bg-[#24231F]"
+            : "border-gray-300 bg-white"
+          }
+        `}
+      >
+        <h3 className={`text-sm font-medium ${mainText}`}>
+          No reviews yet
+        </h3>
+
+        <p className={`mt-1.5 text-[10px] sm:text-xs ${secondaryText}`}>
+          Be the first to share your experience.
+        </p>
+      </div>
+    ) : (
+      reviews.map((review) => {
+        const reviewUserId = review.user?._id;
+
+        const isOwner =
+          String(reviewUserId) === String(currentUserId);
+
+        const rating = Math.min(
+          5,
+          Math.max(0, Number(review.rating) || 0)
+        );
+
+        return (
+          <article
+            key={review._id}
             className={`
-              flex items-center justify-between
-              gap-4
-              px-4
-              sm:px-5
-              py-3.5
-              sm:py-4
-              mb-5
-              sm:mb-6
-              border
-              rounded-lg
-              ${surface}
-              ${borderColor}
+              p-3 sm:p-4 md:p-5
+              border rounded-lg
+              transition-colors duration-200
+              ${isDark
+                ? "bg-[#24231F] border-[#3A3933]"
+                : "bg-white border-gray-200"
+              }
             `}
           >
-            <div>
-              <div className="flex items-baseline gap-1.5">
-                <h3
+
+            {/* REVIEW USER */}
+            <div className="flex items-start justify-between gap-3">
+
+              <div className="flex items-center gap-2.5 min-w-0">
+
+                {/* AVATAR */}
+                <div
                   className={`
-                    text-2xl
-                    sm:text-3xl
-                    font-semibold
-                    ${mainText}
+                    w-8 h-8 sm:w-9 sm:h-9
+                    shrink-0 rounded-full
+                    flex items-center justify-center
+                    text-[11px] font-semibold
+                    ${isDark
+                      ? "bg-white/10 text-white"
+                      : "bg-[#EEEAE2] text-[#292722]"
+                    }
                   `}
                 >
-                  {averageRating}
-                </h3>
+                  {review.user?.name?.charAt(0)?.toUpperCase() || "U"}
+                </div>
 
-                <span
-                  className={`text-[9px] ${secondaryText}`}
-                >
-                  / 5
-                </span>
-              </div>
-
-              <p className="text-yellow-500 text-[11px] sm:text-xs mt-0.5">
-                ★★★★★
-              </p>
-            </div>
-
-            <div className="text-right">
-              <p
-                className={`
-                  text-base
-                  sm:text-lg
-                  font-semibold
-                  ${mainText}
-                `}
-              >
-                {reviews.length}
-              </p>
-
-              <p
-                className={`
-                  text-[9px]
-                  sm:text-[10px]
-                  ${secondaryText}
-                `}
-              >
-                Total Reviews
-              </p>
-            </div>
-          </div>
-
-          {/* REVIEW LIST */}
-
-          <div className="space-y-3 sm:space-y-4 bg-[#24231F]">
-
-            {reviews.length === 0 ? (
-              <div
-                className={`
-                  py-10
-                  sm:py-14
-                  px-4
-                  text-center
-                  border
-                  border-dashed
-                  rounded-lg
-                  ${borderColor}
-                `}
-              >
-                <h3
-                  className={`
-                    text-sm
-                    font-medium
-                    ${mainText}
-                  `}
-                >
-                  No reviews yet
-                </h3>
-
-                <p
-                  className={`
-                    mt-1.5
-                    text-[10px]
-                    sm:text-xs
-                    ${secondaryText}
-                  `}
-                >
-                  Be the first to share your experience.
-                </p>
-              </div>
-            ) : (
-              reviews.map((review) => {
-
-                const reviewUserId = review.user?._id;
-
-                const isOwner =
-                  String(reviewUserId) === String(currentUserId);
-
-                return (
-                  <article
-                    key={review._id}
+                <div className="min-w-0">
+                  <h4
                     className={`
-                      p-3
-                      sm:p-4
-                      md:p-5
-                      border
-                      rounded-lg
-                      ${surface}
-                      ${borderColor}
+                      text-[11px] sm:text-xs
+                      font-medium truncate
+                      ${mainText}
                     `}
                   >
+                    {review.user?.name || "User"}
+                  </h4>
 
-                    {/* REVIEW USER */}
+                  <div className="mt-0.5 text-yellow-500 text-[10px]">
+                    {"★".repeat(rating)}
+                    {"☆".repeat(5 - rating)}
+                  </div>
 
-                    <div
-                      className="
-                        flex items-start justify-between
-                        gap-3
-                      "
-                    >
+                  <p className={`mt-0.5 text-[9px] ${secondaryText}`}>
+                    {new Date(review.createdAt).toLocaleDateString()}
+                  </p>
+                </div>
+              </div>
 
-                      <div className="flex items-center gap-2.5 min-w-0">
+              {/* REVIEW ACTIONS */}
+              {isOwner && (
+                <div className="shrink-0">
+                  <ActionMenu
+                    row={review}
+                    onEdit={handleUpdate}
+                    onDelete={handleDelete}
+                    showView={false}
+                  />
+                </div>
+              )}
+            </div>
 
-                        {/* AVATAR */}
+            {/* REVIEW COMMENT */}
+            <p
+              className={`
+                mt-3 text-[10px] sm:text-xs
+                leading-5 sm:leading-6 break-words
+                ${isDark ? "text-gray-300" : "text-[#68645D]"}
+              `}
+            >
+              {review.comment}
+            </p>
 
-                        <div
-                          className={`
-                            w-8 h-8
-                            sm:w-9 sm:h-9
-                            shrink-0
-                            rounded-full
-                            flex items-center justify-center
-                            text-[11px]
-                            font-semibold
-                            ${isDark
-                              ? "bg-white/10 text-white"
-                              : "bg-[#EEEAE2] text-[#292722]"
-                            }
-                          `}
-                        >
-                          {review.user?.name
-                            ?.charAt(0)
-                            ?.toUpperCase() || "U"}
-                        </div>
+          </article>
+        );
+      })
+    )}
+  </div>
+</section>
 
-                        <div className="min-w-0">
-                          <h4
-                            className={`
-                              text-[11px]
-                              sm:text-xs
-                              font-medium
-                              truncate
-                              ${mainText}
-                            `}
-                          >
-                            {review.user?.name || "User"}
-                          </h4>
-
-                          <div
-                            className="
-                              mt-0.5
-                              text-yellow-500
-                              text-[10px]
-                            "
-                          >
-                            {"★".repeat(
-                              Math.min(5, Math.max(0, Number(review.rating) || 0))
-                            )}
-                            {"☆".repeat(
-                              5 - Math.min(5, Math.max(0, Number(review.rating) || 0))
-                            )}
-                          </div>
-
-                          <p
-                            className={`
-                              mt-0.5
-                              text-[9px]
-                              ${secondaryText}
-                            `}
-                          >
-                            {new Date(
-                              review.createdAt
-                            ).toLocaleDateString()}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* REVIEW ACTIONS */}
-
-                      {isOwner && (
-                        <div className="shrink-0">
-                          <ActionMenu
-                            row={review}
-                            onEdit={handleUpdate}
-                            onDelete={handleDelete}
-                            showView={false}
-                          />
-                        </div>
-                      )}
-                    </div>
-
-                    {/* REVIEW COMMENT */}
-
-                    <p
-                      className={`
-                        mt-3
-                        text-[10px]
-                        sm:text-xs
-                        leading-5
-                        sm:leading-6
-                        break-words
-                        ${isDark ? "text-gray-300" : "text-[#68645D]"}
-                      `}
-                    >
-                      {review.comment}
-                    </p>
-                  </article>
-                );
-              })
-            )}
-          </div>
-        </section>
 
         {/* =====================================================
             REVIEW MODAL
