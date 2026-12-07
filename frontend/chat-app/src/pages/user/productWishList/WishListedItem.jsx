@@ -35,11 +35,11 @@ const WishListedItem = () => {
           w-full
           max-w-[1600px]
           mx-auto
-          px-3
+      
           py-7
-          sm:px-4
+      
           sm:py-9
-          lg:px-6
+      
           lg:py-10
         "
       >
