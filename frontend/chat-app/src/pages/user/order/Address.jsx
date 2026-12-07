@@ -97,7 +97,7 @@ const Address = () => {
     <main
       className={`min-h-screen w-full transition-colors duration-300 ${pageBg}`}
     >
-      <div className="mx-auto w-full max-w-[1700px] py-6 sm:py-9 lg:py-12">
+      <div className="mx-auto w-full max-w-[1600px] py-6 sm:py-9 lg:py-12">
 
         {/* PAGE HEADER */}
         <header
